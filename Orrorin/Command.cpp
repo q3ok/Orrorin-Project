@@ -28,6 +28,9 @@ Command::Command( String cmd ) {
   cmd.replace('\r',' ');
   cmd.replace('\n',' ');
   cmd.trim();
+  while (cmd.indexOf("  ") != -1) {
+    cmd.replace("  ", " ");
+  }
   this->cmd = cmd;
 }
 
@@ -48,12 +51,12 @@ int Command::getParamCount() {
 String Command::getParam(int nr) {
   int paramCount = this->getParamCount();
   if ( nr < 1 || nr > paramCount ) return ""; /* param out of bounds */
-  String params[paramCount];
   int posDelimiter = this->cmd.indexOf(' ');
   int posStart = 0;
   for ( int i=0; i < nr; i++ ) {
     posStart = posDelimiter + 1;
     posDelimiter = this->cmd.indexOf(' ', posStart);
   }
+  if (posDelimiter == -1) return this->cmd.substring(posStart);
   return this->cmd.substring(posStart, posDelimiter);
 }
